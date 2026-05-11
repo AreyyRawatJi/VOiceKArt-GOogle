@@ -1,0 +1,17 @@
+{
+  "name": "VoiceKart",
+  "short_name": "VoiceKart",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#f97316",
+  "description": "Voice-controlled grocery ordering system",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081986.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

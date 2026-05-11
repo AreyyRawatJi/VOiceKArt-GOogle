@@ -1,0 +1,6 @@
+{
+  "name": "VoiceKart",
+  "description": "A premium voice-controlled grocery ordering system with real-time shopkeeper dashboard.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["speech-recognition", "realtime-sync"]
+}

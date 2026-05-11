@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VoiceKart | Home</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+      body {
+        background: #050505;
+        color: white;
+        font-family: 'Inter', sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+      .card-container {
+        display: flex;
+        gap: 20px;
+        max-width: 900px;
+        width: 90%;
+      }
+      .card {
+        flex: 1;
+        background: #111;
+        border: 1px solid #222;
+        padding: 40px;
+        border-radius: 30px;
+        text-decoration: none;
+        color: white;
+        transition: all 0.3s;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .card:hover {
+        border-color: #f97316;
+        transform: translateY(-5px);
+        background: #151515;
+      }
+      .card.customer { border-color: rgba(249, 115, 22, 0.2); }
+      .card.shopkeeper { border-color: rgba(37, 99, 235, 0.2); }
+      .card.customer:hover { border-color: #f97316; }
+      .card.shopkeeper:hover { border-color: #2563eb; }
+      
+      h1 { font-size: 64px; font-weight: 900; font-style: italic; letter-spacing: -2px; margin-bottom: 10px; color: #f97316; }
+      p { color: #888; font-size: 18px; margin-bottom: 40px; text-align: center; }
+      .btn { display: inline-block; padding: 12px 24px; border-radius: 12px; font-weight: bold; font-size: 14px; text-transform: uppercase; }
+      .customer .btn { background: #f97316; }
+      .shopkeeper .btn { background: #2563eb; }
+    </style>
+  </head>
+  <body>
+    <h1>VOICEKART</h1>
+    <p>Premium Voice-Controlled Grocery Ecosystem</p>
+    
+    <div class="card-container">
+      <a href="customer.html" class="card customer">
+        <h2 style="font-size: 32px; font-weight: 900; font-style: italic; margin: 0;">Customer App</h2>
+        <span style="color: #666; font-size: 14px;">Order groceries with your voice. Modern, fast, and easy.</span>
+        <span class="btn">Open App</span>
+      </a>
+
+      <a href="shopkeeper.html" class="card shopkeeper">
+        <h2 style="font-size: 32px; font-weight: 900; font-style: italic; margin: 0;">Shopkeeper</h2>
+        <span style="color: #666; font-size: 14px;">Manage real-time orders and view business analytics.</span>
+        <span class="btn">Admin Panel</span>
+      </a>
+    </div>
+
+    <!-- Hidden React Root (for development compatibility) -->
+    <div id="root" style="display:none"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+

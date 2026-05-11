@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VoiceKart | Customer</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="logo">VOICEKART</a>
+            <div style="display: flex; gap: 10px;">
+                <button class="cart-btn" id="profileToggle">
+                    <i data-lucide="user"></i>
+                </button>
+                <button class="cart-btn" id="cartToggle">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="transcript-area">
+                <p class="label-mini">Status</p>
+                <p class="transcript-text" id="statusText">Tap mic & say "2 kilo rice"</p>
+            </div>
+
+            <div class="mic-container">
+                <div class="glow-ring"></div>
+                <button class="mic-btn" id="micBtn">
+                    <i data-lucide="mic" size="48"></i>
+                </button>
+            </div>
+
+            <div id="toast" style="display:none; background: rgba(34, 197, 94, 0.2); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.3); padding: 10px 20px; border-radius: 100px; font-weight: 600;">
+                Item Added
+            </div>
+        </main>
+
+        <!-- Profile Modal -->
+        <div class="cart-drawer" id="profileDrawer" style="padding: 40px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h2 style="font-weight: 900; font-style: italic; font-size: 28px;">Your Profile</h2>
+                <button id="closeProfile" style="background:none; border:none; color:white; cursor:pointer;"><i data-lucide="x"></i></button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div>
+                    <label class="label-mini">Full Name</label>
+                    <input type="text" id="custName" placeholder="Enter Name" style="width:100%; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:15px; border-radius:15px; color:white;">
+                </div>
+                <div>
+                    <label class="label-mini">Phone Number</label>
+                    <input type="tel" id="custPhone" placeholder="Enter Phone" style="width:100%; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:15px; border-radius:15px; color:white;">
+                </div>
+                <div>
+                    <label class="label-mini">Delivery Address</label>
+                    <textarea id="custAddress" placeholder="Enter Address" rows="3" style="width:100%; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:15px; border-radius:15px; color:white; resize:none;"></textarea>
+                </div>
+                <button class="upload-btn" id="saveProfileBtn">Save Profile</button>
+            </div>
+        </div>
+
+        <div class="overlay" id="overlay"></div>
+        <div class="cart-drawer" id="cartDrawer">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="font-weight: 900; font-style: italic; font-size: 28px;">Your Cart</h2>
+                <button id="closeCart" style="background:none; border:none; color:white; cursor:pointer;"><i data-lucide="x"></i></button>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <!-- Items injected by JS -->
+            </div>
+
+            <div id="cartFooter" style="display:none;">
+                <button class="upload-btn" id="uploadBtn">
+                    <i data-lucide="send" style="display:inline-block; vertical-align:middle; margin-right:8px;"></i>
+                    Upload Cart
+                </button>
+                <button id="clearBtn" style="width:100%; background:none; border:none; color:#888; padding:15px; cursor:pointer; font-weight:600;">Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
